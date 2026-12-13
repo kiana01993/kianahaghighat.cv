@@ -11,9 +11,15 @@ window.SITE_DATA = {
     affiliation: "STUDIO SARTORI PIAZZI srl · Bolzano, Italy",
     location: "Bolzano, Italy",
     coordinates: "46.4983° N, 11.3548° E",
-    email: "kiana.haghighatnejad@gmail.com",
-    phone: "(+39) 375 649 4108",
-    phoneHref: "tel:+393756494108",
+    /* XOR-masked contact vault — decoded in memory only upon trusted user interaction */
+    contactVault: {
+      eSeed: 73,
+      e: [34, 51, 10, 18, 236, 176, 199, 161, 182, 138, 154, 99, 125, 71, 67, 38, 60, 0, 26, 232, 221, 201, 210, 177, 136, 158, 45, 119, 74, 91],
+      pSeed: 91,
+      p: [115, 71, 78, 183, 182, 144, 242, 229, 214, 212, 51, 34, 30, 24, 125, 107, 91, 68],
+      phSeed: 107,
+      ph: [64, 79, 180, 173, 152, 245, 231, 214, 202, 48, 36, 22, 15]
+    },
     cvPdf: "assets/Kiana_Haghighatnejad_Chobari_CV.pdf",
     links: {
       googleScholar: "https://scholar.google.com/citations?user=KO6U308AAAAJ&hl=en&oi=ao",

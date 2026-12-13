@@ -419,7 +419,7 @@
         .join("");
     }
 
-    document.querySelectorAll(".hero-quick-links .arrow").forEach((el) => {
+    document.querySelectorAll('.hero-quick-links a[target="_blank"] .arrow').forEach((el) => {
       el.textContent = arrowChar();
     });
   }
@@ -995,38 +995,189 @@
         )
         .join("");
     }
+
+    syncContactShieldLabels();
+  }
+
+  // =========================================================================
+  // Anti-Bot Contact Shield (XOR Vault + Trusted Reveal + Honeypot Trap)
+  // =========================================================================
+
+  const contactShield = {
+    emailRevealed: false,
+    phoneRevealed: false,
+    botTripped: false,
+    bootedAt: performance.now()
+  };
+
+  function decodeVault(bytes, seed) {
+    if (!Array.isArray(bytes)) return "";
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 1) {
+      out += String.fromCharCode(bytes[i] ^ ((seed + i * 17) & 0xff));
+    }
+    return out;
+  }
+
+  function isHumanEvent(evt) {
+    if (!evt || evt.isTrusted !== true) return false;
+    if (contactShield.botTripped) return false;
+    return performance.now() - contactShield.bootedAt > 120;
+  }
+
+  function getDecodedEmail() {
+    const v = data.profile.contactVault;
+    return v ? decodeVault(v.e, v.eSeed) : "";
+  }
+
+  function getDecodedPhone() {
+    const v = data.profile.contactVault;
+    return v ? decodeVault(v.p, v.pSeed) : "";
+  }
+
+  function getDecodedPhoneHref() {
+    const v = data.profile.contactVault;
+    return v ? decodeVault(v.ph, v.phSeed) : "";
+  }
+
+  function syncContactShieldLabels() {
+    const loc = getLocale();
+    const emailBtn = document.getElementById("contact-email-btn");
+    const phoneBtn = document.getElementById("contact-phone-btn");
+
+    if (emailBtn && !emailBtn.classList.contains("is-copied")) {
+      const revealed = contactShield.emailRevealed;
+      emailBtn.textContent = revealed ? loc.ui.copy : loc.ui.reveal;
+      emailBtn.setAttribute("data-state", revealed ? "revealed" : "masked");
+      emailBtn.setAttribute("aria-label", revealed ? loc.ui.copy : loc.ui.revealEmailAria);
+    }
+
+    if (phoneBtn && !phoneBtn.classList.contains("is-copied")) {
+      const revealed = contactShield.phoneRevealed;
+      phoneBtn.textContent = revealed ? loc.ui.copy : loc.ui.reveal;
+      phoneBtn.setAttribute("data-state", revealed ? "revealed" : "masked");
+      phoneBtn.setAttribute("aria-label", revealed ? loc.ui.copy : loc.ui.revealPhoneAria);
+    }
+  }
+
+  function revealEmail(silent) {
+    if (contactShield.emailRevealed) return getDecodedEmail();
+    const email = getDecodedEmail();
+    if (!email) return "";
+
+    const slot = document.getElementById("contact-email-slot");
+    if (slot) {
+      const a = document.createElement("a");
+      a.className = "contact-value ltr-isolate";
+      a.id = "contact-email-link";
+      a.href = `mailto:${email}`;
+      a.textContent = email;
+      slot.replaceWith(a);
+    }
+
+    contactShield.emailRevealed = true;
+    syncContactShieldLabels();
+    if (!silent) showToast(getLocale().ui.toastEmailRevealed);
+    return email;
+  }
+
+  function revealPhone(silent) {
+    if (contactShield.phoneRevealed) return getDecodedPhone();
+    const phone = getDecodedPhone();
+    const phoneHref = getDecodedPhoneHref();
+    if (!phone) return "";
+
+    const slot = document.getElementById("contact-phone-slot");
+    if (slot) {
+      const a = document.createElement("a");
+      a.className = "contact-value ltr-isolate";
+      a.id = "contact-phone-link";
+      a.href = `tel:${phoneHref}`;
+      a.textContent = phone;
+      slot.replaceWith(a);
+    }
+
+    contactShield.phoneRevealed = true;
+    syncContactShieldLabels();
+    if (!silent) showToast(getLocale().ui.toastPhoneRevealed);
+    return phone;
   }
 
   function initUtilityActions() {
-    const copyEmailBtn = document.getElementById("copy-email-btn");
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener("click", async () => {
+    const hp = document.getElementById("contact-hp");
+    if (hp) {
+      const tripTrap = (e) => {
+        e.preventDefault();
+        contactShield.botTripped = true;
+      };
+      hp.addEventListener("click", tripTrap);
+      hp.addEventListener("focus", tripTrap);
+    }
+
+    const emailSlot = document.getElementById("contact-email-slot");
+    const emailBtn = document.getElementById("contact-email-btn");
+    if (emailSlot) {
+      emailSlot.addEventListener("click", (e) => {
+        if (!isHumanEvent(e)) return;
+        revealEmail(false);
+      });
+    }
+    if (emailBtn) {
+      emailBtn.addEventListener("click", async (e) => {
+        if (!isHumanEvent(e)) return;
+        if (!contactShield.emailRevealed) {
+          revealEmail(false);
+          return;
+        }
         try {
-          await copyToClipboard(data.profile.email);
-          copyEmailBtn.textContent = getLocale().ui.copied;
-          copyEmailBtn.classList.add("is-copied");
+          await copyToClipboard(getDecodedEmail());
+          emailBtn.textContent = getLocale().ui.copied;
+          emailBtn.classList.add("is-copied");
           showToast(getLocale().ui.toastEmailCopied);
           setTimeout(() => {
-            copyEmailBtn.textContent = getLocale().ui.copy;
-            copyEmailBtn.classList.remove("is-copied");
+            emailBtn.classList.remove("is-copied");
+            syncContactShieldLabels();
           }, 1800);
         } catch (_) {}
       });
     }
 
-    const copyPhoneBtn = document.getElementById("copy-phone-btn");
-    if (copyPhoneBtn) {
-      copyPhoneBtn.addEventListener("click", async () => {
+    const phoneSlot = document.getElementById("contact-phone-slot");
+    const phoneBtn = document.getElementById("contact-phone-btn");
+    if (phoneSlot) {
+      phoneSlot.addEventListener("click", (e) => {
+        if (!isHumanEvent(e)) return;
+        revealPhone(false);
+      });
+    }
+    if (phoneBtn) {
+      phoneBtn.addEventListener("click", async (e) => {
+        if (!isHumanEvent(e)) return;
+        if (!contactShield.phoneRevealed) {
+          revealPhone(false);
+          return;
+        }
         try {
-          await copyToClipboard(data.profile.phone);
-          copyPhoneBtn.textContent = getLocale().ui.copied;
-          copyPhoneBtn.classList.add("is-copied");
+          await copyToClipboard(getDecodedPhone());
+          phoneBtn.textContent = getLocale().ui.copied;
+          phoneBtn.classList.add("is-copied");
           showToast(getLocale().ui.toastPhoneCopied);
           setTimeout(() => {
-            copyPhoneBtn.textContent = getLocale().ui.copy;
-            copyPhoneBtn.classList.remove("is-copied");
+            phoneBtn.classList.remove("is-copied");
+            syncContactShieldLabels();
           }, 1800);
         } catch (_) {}
+      });
+    }
+
+    const sendEmailBtn = document.getElementById("contact-send-email");
+    if (sendEmailBtn) {
+      sendEmailBtn.addEventListener("click", (e) => {
+        if (!isHumanEvent(e)) return;
+        const email = revealEmail(true);
+        if (email) {
+          window.location.href = `mailto:${email}?subject=${encodeURIComponent("Inquiry — kianahaghighat.cv")}`;
+        }
       });
     }
 
