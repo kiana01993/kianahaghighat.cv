@@ -64,8 +64,6 @@
     "@type": "Person",
     "name": "Kiana Haghighatnejad Chobari",
     "url": "https://kianahaghighat.cv/",
-    "email": "mailto:kiana.haghighatnejad@gmail.com",
-    "telephone": "+39 375 649 4108",
     "jobTitle": "Architectural Designer & BIM Designer · Interdisciplinary Building Energy Researcher",
     "worksFor": {
       "@type": "Organization",
@@ -133,7 +131,7 @@
           <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language options"></div>
         </div>
 
-        <a class="cv-pill ltr-isolate" id="header-cv-link" href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF">
+        <a class="cv-pill ltr-isolate" id="header-cv-link" href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" target="_blank" rel="nofollow noopener noreferrer" aria-label="Open CV PDF">
           CV.pdf
         </a>
 
@@ -179,7 +177,7 @@
         <li><a href="#experience" data-i18n="ui.nav.experience">Experience</a></li>
         <li><a href="#skills" data-i18n="ui.nav.skills">Skills</a></li>
         <li><a href="#contact" data-i18n="ui.nav.contact">Contact</a></li>
-        <li><a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="ui.downloadCv">Download CV (PDF)</span> ↗</a></li>
+        <li><a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" target="_blank" rel="nofollow noopener noreferrer"><span data-i18n="ui.downloadCv">Download CV (PDF)</span> ↗</a></li>
       </ul>
       <div class="mobile-lang-bar" id="mobile-lang-bar" role="group" aria-label="Language switcher"></div>
     </nav>
@@ -207,7 +205,7 @@
                 <span data-i18n="ui.explorePublications">Explore Publications</span>
                 <svg class="btn-arrow-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
-              <a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" class="btn btn-secondary" id="cta-download-cv" target="_blank" rel="noopener noreferrer">
+              <a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" class="btn btn-secondary" id="cta-download-cv" target="_blank" rel="nofollow noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                 <span data-i18n="ui.downloadCv">Download CV (PDF)</span>
               </a>
@@ -223,8 +221,8 @@
               <a class="text-link" id="hero-linkedin-link" href="https://www.linkedin.com/in/kiana-haghighat-nejad-/" target="_blank" rel="noopener noreferrer">
                 LinkedIn <span class="arrow" aria-hidden="true">↗</span>
               </a>
-              <a class="text-link ltr-isolate" id="hero-email-link" href="mailto:kiana.haghighatnejad@gmail.com">
-                kiana.haghighatnejad@gmail.com
+              <a class="text-link" id="hero-email-link" href="#contact">
+                <span data-i18n="ui.emailDirect">Direct Contact</span> <span class="arrow" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -420,27 +418,34 @@
             </p>
 
             <div class="contact-direct">
+              <!-- Invisible anti-bot honeypot trap (skipped by screen readers & keyboard navigation) -->
+              <a href="#contact-shield" class="contact-hp" id="contact-hp" aria-hidden="true" tabindex="-1" rel="nofollow">contact-trap@invalid.local</a>
+
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactEmail">Email</span>
-                <a class="contact-value ltr-isolate" id="contact-email-link" href="mailto:kiana.haghighatnejad@gmail.com">kiana.haghighatnejad@gmail.com</a>
-                <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address" data-i18n="ui.copy">Copy</button>
+                <span class="contact-value contact-masked ltr-isolate" id="contact-email-slot">k•••••@gmail.com</span>
+                <button type="button" class="copy-inline-btn reveal-inline-btn" id="contact-email-btn" aria-label="Reveal email address" data-state="masked">Reveal</button>
               </div>
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactPhone">Phone</span>
-                <a class="contact-value ltr-isolate" href="tel:+393756494108">(+39) 375 649 4108</a>
-                <button type="button" class="copy-inline-btn" id="copy-phone-btn" aria-label="Copy phone number" data-i18n="ui.copy">Copy</button>
+                <span class="contact-value contact-masked ltr-isolate" id="contact-phone-slot">(+39) ••• ••• ••08</span>
+                <button type="button" class="copy-inline-btn reveal-inline-btn" id="contact-phone-btn" aria-label="Reveal phone number" data-state="masked">Reveal</button>
               </div>
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactLocation">Location</span>
                 <span class="contact-value" data-i18n="sections.contactLocationValue">Bolzano / Bozen, Italy</span>
               </div>
+              <p class="contact-shield-note" id="contact-shield-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="sections.contactShieldNote">Protected against automated scrapers · click Reveal to view or copy.</span>
+              </p>
             </div>
 
             <div class="hero-actions" style="margin-bottom: 0;">
-              <a href="mailto:kiana.haghighatnejad@gmail.com?subject=Inquiry%20%E2%80%94%20kianahaghighat.cv" class="btn btn-primary" id="contact-send-email" data-i18n="ui.sendEmail">
+              <button type="button" class="btn btn-primary" id="contact-send-email" data-i18n="ui.sendEmail">
                 Send an Email
-              </a>
-              <a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="noopener noreferrer" data-i18n="ui.downloadFullCv">
+              </button>
+              <a href="assets/Kiana_Haghighatnejad_Chobari_CV.pdf" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="nofollow noopener noreferrer" data-i18n="ui.downloadFullCv">
                 Download Full CV (PDF)
               </a>
               <button type="button" class="btn btn-ghost" id="print-cv-btn" data-i18n="ui.printProfile">

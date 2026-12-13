@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/*.pdf
+Disallow: /assets/Kiana_Haghighatnejad_Chobari_CV.pdf
 
 Sitemap: https://kianahaghighat.cv/sitemap.xml
