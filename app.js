@@ -392,6 +392,19 @@
 
     window.addEventListener("scroll", updateActiveNav, { passive: true });
     updateActiveNav();
+
+    document.querySelectorAll('a[href="#top"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        try {
+          if (window.location.hash) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+      });
+    });
   }
 
   // =========================================================================
